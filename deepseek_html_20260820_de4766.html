@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventReg · Registration Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+    .portal-card {
+      max-width: 1200px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 2.5rem 2.8rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      font-size: 2.2rem;
+      color: #0b2a3c;
+      margin-bottom: 0.2rem;
+    }
+    h1 i { color: #1f7b8c; }
+
+    .event-banner {
+      background: rgba(255,255,255,0.5);
+      border-radius: 20px;
+      padding: 0.8rem 1.8rem;
+      margin: 0.5rem 0 1.5rem 0;
+      border-left: 5px solid #1f7b8c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .event-banner .event-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0b2a3c;
+      letter-spacing: 0.3px;
+    }
+    .event-banner .event-title i {
+      color: #1f7b8c;
+      margin-right: 8px;
+    }
+    .event-banner .event-dates {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0b2a3c;
+      background: rgba(31, 123, 140, 0.1);
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      white-space: nowrap;
+    }
+    .event-banner .event-dates i {
+      color: #1f7b8c;
+      margin-right: 8px;
+    }
+
+    .subhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      padding-bottom: 1rem;
+    }
+    .subhead p {
+      color: #2c4a5e;
+      background: rgba(255,255,255,0.5);
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .subhead p i { margin-right: 8px; color: #1f7b8c; }
+
+    .qr-section {
+      background: rgba(255,255,255,0.4);
+      border-radius: 28px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .qr-info { flex: 1; min-width: 200px; }
+    .qr-info h3 { font-size: 1.1rem; color: #0b2a3c; margin-bottom: 0.3rem; }
+    .qr-info h3 i { color: #1f7b8c; margin-right: 8px; }
+    .qr-info p { color: #5a7a8c; font-size: 0.9rem; }
+    .qr-info .qr-url {
+      font-size: 0.75rem;
+      color: #1f7b8c;
+      background: rgba(31, 123, 140, 0.1);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-top: 6px;
+      word-break: break-all;
+      max-width: 100%;
+    }
+    .qr-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    #qrcode {
+      background: white;
+      padding: 12px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: inline-block;
+    }
+    #qrcode img { display: block; }
+    .qr-container .qr-label {
+      font-size: 0.7rem;
+      color: #5a7a8c;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .qr-download-btn {
+      background: #0b2a3c;
+      border: none;
+      color: white;
+      font-weight: 500;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      margin-top: 4px;
+    }
+    .qr-download-btn:hover { background: #1f4b5e; transform: scale(1.02); }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 60px;
+      padding: 4px;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255,255,255,0.5);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.7rem 1.8rem;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: transparent;
+      color: #2c4a5e;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.4); }
+    .tab-btn.active {
+      background: white;
+      color: #0b2a3c;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .tab-btn.hidden-tab {
+      display: none;
+    }
+    .tab-btn.hidden-tab.visible {
+      display: inline-flex;
+    }
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Admin Login Modal */
+    .admin-login-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .admin-login-overlay.active { display: flex; }
+    .admin-login-modal {
+      background: white;
+      padding: 2.5rem 3rem;
+      border-radius: 32px;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .admin-login-modal h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #0b2a3c;
+    }
+    .admin-login-modal p {
+      color: #5a7a8c;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    .admin-login-modal input {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 40px;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      transition: all 0.2s;
+    }
+    .admin-login-modal input:focus {
+      outline: none;
+      border-color: #1f7b8c;
+      box-shadow: 0 0 0 3px rgba(31,123,140,0.15);
+    }
+    .admin-login-modal .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    .admin-login-modal button {
+      flex: 1;
+      padding: 0.7rem;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+    .admin-login-modal .btn-login {
+      background: #1f7b8c;
+      color: white;
+    }
+    .admin-login-modal .btn-login:hover { background: #0b5a6b; }
+    .admin-login-modal .btn-cancel {
+      background: #e2e8f0;
+      color: #2c4a5e;
+    }
+    .admin-login-modal .btn-cancel:hover { background: #cbd5e1; }
+    .login-error {
+      color: #b03a3a;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .login-error.show { display: block; }
+
+    /* Admin Panel */
+    .admin-section {
+      display: none;
+      margin-top: 2rem;
+      border-top: 2px dashed rgba(31, 123, 140, 0.2);
+      padding-top: 2rem;
+    }
+    .admin-section.visible {
+      display: block;
+    }
+    .admin-section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .admin-section-header h3 {
+      color: #1f4459;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .admin-section-header i {
+      color: #1f7b8c;
+      font-size: 1.2rem;
+    }
+    .admin-section-header .toggle-icon {
+      transition: transform 0.3s;
+      margin-left: auto;
+    }
+    .admin-section-header .toggle-icon.collapsed {
+      transform: rotate(-90deg);
+    }
+    .admin-content { display: block; }
+    .admin-content.hidden { display: none; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .btn-group-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gen-btn {
+      background: #0b2a3c;
+      border: none;
+      color: white;
+      font-weight: 500;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+      box-shadow: 0 8px 18px -6px rgba(11, 42, 60, 0.3);
+    }
+    .gen-btn:hover { background: #1f4b5e; transform: scale(1.02); }
+    .clear-btn {
+      background: #b03a3a;
+      border: none;
+      color: white;
+      font-weight: 500;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+    .clear-btn:hover { background: #8a2e2e; transform: scale(1.02); }
+    .export-btn {
+      background: #2d6b4a;
+      border: none;
+      color: white;
+      font-weight: 500;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+    .export-btn:hover { background: #1d4f34; transform: scale(1.02); }
+    .logout-btn {
+      background: #8a2e2e;
+      border: none;
+      color: white;
+      font-weight: 500;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+    .logout-btn:hover { background: #6a1e1e; transform: scale(1.02); }
+
+    .table-wrapper {
+      border-radius: 28px;
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(4px);
+      padding: 0.2rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      overflow-x: auto;
+      transition: all 0.3s;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 28px;
+      font-size: 0.85rem;
+    }
+    th {
+      text-align: left;
+      padding: 1rem 1rem 0.8rem 1.5rem;
+      font-weight: 600;
+      color: #1f4459;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    td {
+      padding: 0.7rem 1rem 0.7rem 1.5rem;
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+      color: #0b2a3c;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.4); }
+
+    .empty-row td {
+      padding: 2.8rem 1.8rem;
+      text-align: center;
+      color: #5a7a8c;
+      font-style: italic;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .form-group.required label::after {
+      content: " *";
+      color: #b03a3a;
+      font-weight: 700;
+    }
+
+    .registration-form {
+      background: rgba(255,255,255,0.4);
+      border-radius: 28px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      align-items: end;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #1f4459;
+    }
+    .form-group label i { margin-right: 4px; opacity: 0.7; }
+    .form-group input, .form-group select, .form-group textarea, .form-group .file-input-wrapper {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 2px solid rgba(31, 123, 140, 0.2);
+      border-radius: 40px;
+      font-size: 0.95rem;
+      background: rgba(255,255,255,0.7);
+      transition: all 0.2s;
+    }
+    .form-group select:disabled, .form-group input:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      background: rgba(255,255,255,0.4);
+    }
+    .form-group textarea {
+      border-radius: 20px;
+      min-height: 60px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%231f4459' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #1f7b8c;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(31, 123, 140, 0.15);
+    }
+    .form-group input.error, .form-group select.error, .form-group textarea.error {
+      border-color: #b03a3a;
+      background: rgba(176, 58, 58, 0.05);
+    }
+    .form-group .error-message {
+      color: #b03a3a;
+      font-size: 0.7rem;
+      font-weight: 500;
+      display: none;
+      margin-top: 2px;
+    }
+    .form-group .error-message.show { display: block; }
+
+    .form-group .file-input-wrapper {
+      padding: 0.3rem 0.5rem 0.3rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.5);
+      border: 2px solid rgba(31, 123, 140, 0.2);
+      border-radius: 40px;
+      transition: all 0.2s;
+    }
+    .form-group .file-input-wrapper.error {
+      border-color: #b03a3a;
+      background: rgba(176, 58, 58, 0.05);
+    }
+    .form-group .file-input-wrapper input[type="file"] {
+      position: absolute;
+      opacity: 0;
+      width: 0.1px;
+      height: 0.1px;
+      pointer-events: none;
+    }
+    .form-group .file-input-wrapper .file-label {
+      font-size: 0.85rem;
+      color: #1f4459;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .form-group .file-input-wrapper .file-icon {
+      color: #1f7b8c;
+      font-size: 1.1rem;
+    }
+    .form-group .file-input-wrapper .file-remove {
+      color: #b03a3a;
+      cursor: pointer;
+      padding: 0 5px;
+      display: none;
+    }
+    .form-group .file-input-wrapper.has-file .file-remove { display: inline; }
+    .form-group .file-preview {
+      display: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #1f7b8c;
+      flex-shrink: 0;
+    }
+    .form-group .file-preview.show { display: block; }
+
+    .register-btn {
+      background: #1f7b8c;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.7rem 2.2rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      box-shadow: 0 8px 18px -6px rgba(31, 123, 140, 0.3);
+      min-height: 48px;
+    }
+    .register-btn:hover { background: #0b5a6b; transform: scale(1.02); }
+    .register-btn:active { transform: scale(0.97); }
+
+    /* Feedback form */
+    .feedback-form {
+      background: rgba(255,255,255,0.4);
+      border-radius: 28px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .feedback-form h2 {
+      color: #0b2a3c;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .feedback-form h2 i { color: #1f7b8c; }
+    .feedback-form .sub-text {
+      color: #5a7a8c;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    .feedback-form .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .feedback-form .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1f4459;
+      text-transform: none;
+    }
+    .feedback-form .form-group textarea {
+      min-height: 100px;
+    }
+    .feedback-form .rating-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .feedback-form .rating-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      border: 2px solid rgba(31, 123, 140, 0.2);
+      transition: all 0.2s;
+      font-weight: 400;
+      text-transform: none;
+      font-size: 0.9rem;
+    }
+    .feedback-form .rating-group label:hover {
+      border-color: #1f7b8c;
+      background: rgba(31,123,140,0.05);
+    }
+    .feedback-form .rating-group input[type="radio"] {
+      display: none;
+    }
+    .feedback-form .rating-group input[type="radio"]:checked + label {
+      border-color: #1f7b8c;
+      background: rgba(31,123,140,0.12);
+      font-weight: 600;
+    }
+    .feedback-form .rating-group label .star {
+      color: #f5b342;
+    }
+    .feedback-form .feedback-submit {
+      background: #1f7b8c;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.8rem 2.5rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 8px 18px -6px rgba(31, 123, 140, 0.3);
+    }
+    .feedback-form .feedback-submit:hover { background: #0b5a6b; transform: scale(1.02); }
+    .feedback-form .feedback-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .stats-section {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      background: rgba(255,255,255,0.3);
+      border-radius: 28px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255,255,255,0.5);
+      align-items: center;
+    }
+    .total-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-right: 2rem;
+      border-right: 2px solid rgba(31, 123, 140, 0.15);
+    }
+    .total-badge .number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #0b2a3c;
+      line-height: 1;
+    }
+    .total-badge .label {
+      font-size: 0.85rem;
+      color: #2c4a5e;
+      font-weight: 500;
+    }
+    .total-badge i {
+      font-size: 2.5rem;
+      color: #1f7b8c;
+      opacity: 0.6;
+    }
+    .chart-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .chart-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .chart-label {
+      min-width: 180px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1f4459;
+    }
+    .chart-label i { margin-right: 6px; width: 16px; }
+    .chart-bar-bg {
+      flex: 1;
+      height: 24px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 40px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .chart-bar {
+      height: 100%;
+      border-radius: 40px;
+      transition: width 0.5s ease;
+      width: 0%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: white;
+      min-width: 30px;
+    }
+    .chart-bar.type-commercial { background: linear-gradient(90deg, #2d6b4a, #1f7b8c); }
+    .chart-bar.type-deposit { background: linear-gradient(90deg, #5b9bb0, #2d8f5a); }
+    .chart-bar.type-non-deposit { background: linear-gradient(90deg, #dba57a, #b87a4a); }
+    .chart-bar.type-payment { background: linear-gradient(90deg, #8a9bb5, #4a6a8a); }
+    .chart-bar.type-lender { background: linear-gradient(90deg, #b03a3a, #8a2e2e); }
+    .chart-bar.type-other { background: linear-gradient(90deg, #94a3b8, #64748b); }
+    .chart-count {
+      min-width: 30px;
+      text-align: right;
+      font-weight: 600;
+      color: #0b2a3c;
+      font-size: 0.9rem;
+    }
+
+    .id-card-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1rem 0;
+    }
+    .id-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 24px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.15);
+      border: 1px solid rgba(255,255,255,0.8);
+      position: relative;
+      overflow: hidden;
+    }
+    .id-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #1f7b8c, #2d6b4a, #1f7b8c);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .id-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid rgba(31, 123, 140, 0.1);
+    }
+    .id-card-header .event-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0b2a3c;
+      letter-spacing: 0.5px;
+    }
+    .id-card-header .event-name i {
+      color: #1f7b8c;
+      margin-right: 6px;
+    }
+    .id-card-header .badge-icon {
+      font-size: 1.8rem;
+      color: #1f7b8c;
+      opacity: 0.6;
+    }
+    .id-card-body {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .id-card-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #1f7b8c;
+      flex-shrink: 0;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #94a3b8;
+    }
+    .id-card-details {
+      flex: 1;
+    }
+    .id-card-details .label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #8a9aa8;
+      font-weight: 600;
+    }
+    .id-card-details .value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0b2a3c;
+      margin-bottom: 0.5rem;
+    }
+    .id-card-details .value:last-child { margin-bottom: 0; }
+    .id-card-footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 2px solid rgba(31, 123, 140, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: #8a9aa8;
+    }
+    .id-card-footer .qr-small {
+      width: 50px;
+      height: 50px;
+      background: white;
+      border-radius: 8px;
+      padding: 4px;
+      border: 1px solid #e2e8f0;
+    }
+    .id-card-footer .qr-small canvas,
+    .id-card-footer .qr-small img {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .id-card-footer .footer-text {
+      text-align: right;
+    }
+    .id-card-footer .footer-text strong {
+      color: #0b2a3c;
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .id-card-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .print-btn {
+      background: #0b2a3c;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+      box-shadow: 0 8px 18px -6px rgba(11, 42, 60, 0.3);
+    }
+    .print-btn:hover { background: #1f4b5e; transform: scale(1.02); }
+    .print-btn i { font-size: 1.1rem; }
+    .id-card-no-data {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: #8a9aa8;
+    }
+    .id-card-no-data i {
+      font-size: 3rem;
+      color: #1f7b8c;
+      opacity: 0.3;
+      margin-bottom: 1rem;
+    }
+    .id-card-no-data h3 {
+      color: #0b2a3c;
+      margin-bottom: 0.5rem;
+    }
+
+    .action-hint {
+      margin-top: 1.8rem;
+      display: flex;
+      justify-content: flex-end;
+      color: #3d6379;
+      font-size: 0.85rem;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.3);
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+    }
+
+    .saved-badge {
+      background: rgba(31, 123, 140, 0.15);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      color: #1f7b8c;
+      font-weight: 500;
+    }
+
+    .required-notice {
+      font-size: 0.75rem;
+      color: #b03a3a;
+      text-align: right;
+      margin-top: -0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #1f7b8c;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 2000;
+      max-width: 400px;
+      animation: slideUp 0.3s ease;
+    }
+    .toast.show { display: flex; }
+    .toast.success { background: #2d6b4a; }
+    .toast.error { background: #b03a3a; }
+    .toast i { font-size: 1.5rem; }
+    .toast .toast-close {
+      cursor: pointer;
+      opacity: 0.7;
+      margin-left: auto;
+    }
+    .toast .toast-close:hover { opacity: 1; }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .full-width { grid-column: 1 / -1; }
+
+    .institution-select-wrapper { position: relative; }
+    .institution-select-wrapper .select-loading {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #1f7b8c;
+      font-size: 0.8rem;
+    }
+
+    .admin-indicator {
+      display: none;
+      background: rgba(176, 58, 58, 0.1);
+      color: #b03a3a;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .admin-indicator.visible { display: inline-block; }
+
+    .thumbnail-img {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #e2e8f0;
+      background: #f1f5f9;
+    }
+    .no-photo {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 1rem;
+    }
+
+    .form-group.editable input,
+    .form-group.editable select {
+      background: white;
+      border-color: #1f7b8c;
+    }
+
+    .feedback-thanks {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .feedback-thanks i {
+      font-size: 4rem;
+      color: #2d6b4a;
+      margin-bottom: 1rem;
+    }
+    .feedback-thanks h3 {
+      color: #0b2a3c;
+      margin-bottom: 0.5rem;
+    }
+    .feedback-thanks p {
+      color: #5a7a8c;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      .id-card, .id-card * { visibility: visible; }
+      .id-card { position: absolute; top: 0; left: 0; margin: 0; border-radius: 0; box-shadow: none; max-width: 100%; }
+      .id-card-actions, .action-hint, .tabs, .subhead, .qr-section, .stats-section, .admin-section, .registration-form, .required-notice, .feedback-form { display: none !important; }
+      .id-card-container { padding: 0; }
+    }
+
+    @media (max-width: 700px) {
+      .portal-card { padding: 1.8rem 1.2rem; }
+      .registration-form { grid-template-columns: 1fr; }
+      .register-btn { width: 100%; }
+      .stats-section { grid-template-columns: 1fr; gap: 1rem; }
+      .total-badge { border-right: none; border-bottom: 2px solid rgba(31,123,140,0.15); padding-bottom: 1rem; }
+      .chart-label { min-width: 140px; font-size: 0.7rem; }
+      .toast { bottom: 20px; right: 20px; left: 20px; max-width: none; }
+      .full-width { grid-column: 1; }
+      .qr-section { flex-direction: column; text-align: center; }
+      .qr-info { text-align: center; }
+      .id-card-body { flex-direction: column; text-align: center; }
+      .id-card-footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .id-card-footer .footer-text { text-align: center; }
+      .tabs .tab-btn { flex: 1; justify-content: center; font-size: 0.8rem; padding: 0.5rem 1rem; }
+      .id-card { padding: 1.5rem; }
+      .admin-login-modal { padding: 2rem 1.5rem; }
+      .event-banner { flex-direction: column; text-align: center; padding: 0.8rem 1rem; }
+      .event-banner .event-dates { white-space: normal; }
+      .feedback-form { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle" id="toastIcon"></i>
+  <span id="toastMessage">Registration successful!</span>
+  <span class="toast-close" onclick="document.getElementById('toast').classList.remove('show')">&times;</span>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="admin-login-overlay" id="adminLoginOverlay">
+  <div class="admin-login-modal">
+    <h2><i class="fas fa-user-shield" style="color:#1f7b8c;"></i> Admin Login</h2>
+    <p>Enter the admin password to access participant management.</p>
+    <div class="login-error" id="loginError">Incorrect password. Please try again.</div>
+    <input type="password" id="adminLoginInput" placeholder="Enter admin password" autocomplete="off">
+    <div class="btn-group">
+      <button class="btn-cancel" id="adminLoginCancel">Cancel</button>
+      <button class="btn-login" id="adminLoginBtn"><i class="fas fa-unlock-alt"></i> Login</button>
+    </div>
+  </div>
+</div>
+
+<div class="portal-card" id="portalCard">
+  
+  <div class="subhead">
+    <div>
+      <h1><i class="fas fa-calendar-check"></i> Event<span style="font-weight:300;">Reg</span></h1>
+      <div class="event-banner">
+        <span class="event-title">
+          <i class="fas fa-gavel"></i> Bank of Zambia Legal Symposium · Radisson Blu, Livingstone
+        </span>
+        <span class="event-dates">
+          <i class="fas fa-calendar-alt"></i> 14 – 18 September 2026
+        </span>
+      </div>
+    </div>
+    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+      <span class="saved-badge"><i class="fas fa-save"></i> Auto-saved</span>
+      <span class="saved-badge" style="background:rgba(45,107,74,0.15);color:#2d6b4a;"><i class="fas fa-envelope"></i> Email confirmations</span>
+      <button class="tab-btn" id="adminLoginTabBtn" style="background:rgba(31,123,140,0.1);">
+        <i class="fas fa-user-shield"></i> Admin
+      </button>
+      <span class="admin-indicator" id="adminIndicator"><i class="fas fa-check-circle"></i> Admin Mode</span>
+      <p><i class="fas fa-magic"></i> Register for the event</p>
+    </div>
+  </div>
+
+  <!-- QR CODE SECTION -->
+  <div class="qr-section">
+    <div class="qr-info">
+      <h3><i class="fas fa-qrcode"></i> Scan to Register</h3>
+      <p>Scan the QR code with your mobile device to open the registration form instantly.</p>
+      <span class="qr-url" id="qrUrlDisplay">Loading URL...</span>
+    </div>
+    <div class="qr-container">
+      <div id="qrcode"></div>
+      <span class="qr-label"><i class="fas fa-mobile-alt"></i> Scan me</span>
+      <button class="qr-download-btn" id="qrDownloadBtn">
+        <i class="fas fa-download"></i> Download QR
+      </button>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="register">
+      <i class="fas fa-user-plus"></i> Register
+    </button>
+    <button class="tab-btn" data-tab="idcard">
+      <i class="fas fa-id-card"></i> My ID Card
+    </button>
+    <button class="tab-btn hidden-tab" data-tab="feedback" id="feedbackTabBtn">
+      <i class="fas fa-comment"></i> Feedback
+    </button>
+  </div>
+
+  <!-- TAB 1: REGISTER -->
+  <div class="tab-content active" id="tab-register">
+    <!-- REGISTRATION FORM -->
+    <div class="registration-form">
+      <div class="form-group required">
+        <label><i class="fas fa-user-tag"></i> Title</label>
+        <select id="participantTitle" required>
+          <option value="">Select title</option>
+          <option value="Mr">Mr</option>
+          <option value="Mrs">Mrs</option>
+          <option value="Dr">Dr</option>
+          <option value="Ms">Ms</option>
+        </select>
+        <div class="error-message" id="titleError">Please select your title</div>
+      </div>
+      <div class="form-group required">
+        <label><i class="fas fa-user"></i> Full Name</label>
+        <input type="text" id="participantName" placeholder="e.g. Jane Doe" required />
+        <div class="error-message" id="nameError">Please enter your full name</div>
+      </div>
+      <div class="form-group required">
+        <label><i class="fas fa-building"></i> Organisation</label>
+        <input type="text" id="participantOrg" placeholder="e.g. Acme Corp" required />
+        <div class="error-message" id="orgError">Please enter your organisation</div>
+      </div>
+
+      <div class="form-group required full-width">
+        <label><i class="fas fa-university"></i> Select Your Institution</label>
+        <div class="institution-select-wrapper">
+          <select id="institutionSelect" required>
+            <option value="">-- Select your institution --</option>
+          </select>
+          <span class="select-loading" id="selectLoading"><i class="fas fa-spinner fa-spin"></i></span>
+        </div>
+        <div class="error-message" id="institutionError">Please select your institution</div>
+      </div>
+
+      <div class="form-group" id="institutionTypeGroup">
+        <label><i class="fas fa-tag"></i> Institution Type</label>
+        <input type="text" id="institutionType" placeholder="Will auto-populate" />
+      </div>
+      <div class="form-group" id="licenseTypeGroup">
+        <label><i class="fas fa-certificate"></i> License Type</label>
+        <input type="text" id="licenseType" placeholder="Will auto-populate" />
+      </div>
+
+      <div class="form-group required">
+        <label><i class="fas fa-user-tie"></i> Position Held</label>
+        <input type="text" id="participantPosition" placeholder="e.g. Chief Executive Officer" required />
+        <div class="error-message" id="positionError">Please enter your position</div>
+      </div>
+
+      <div class="form-group required">
+        <label><i class="fas fa-sitemap"></i> Department</label>
+        <input type="text" id="participantDepartment" placeholder="e.g. IT, Finance, HR" required />
+        <div class="error-message" id="departmentError">Please enter your department</div>
+      </div>
+
+      <div class="form-group required">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="participantEmail" placeholder="jane@example.com" required />
+        <div class="error-message" id="emailError">Please enter a valid email address</div>
+      </div>
+      <div class="form-group required">
+        <label><i class="fas fa-phone"></i> Contact Number</label>
+        <input type="tel" id="participantPhone" placeholder="+1 234 567 890" required />
+        <div class="error-message" id="phoneError">Please enter your contact number</div>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-phone-alt"></i> Alternative Contact</label>
+        <input type="tel" id="participantAltPhone" placeholder="+1 234 567 891 (optional)" />
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-calendar-check"></i> Date of Conference Attendances</label>
+        <input type="date" id="conferenceDate" />
+        <div class="error-message" id="dateError">Please select the conference date</div>
+      </div>
+
+      <div class="form-group required">
+        <label><i class="fas fa-briefcase"></i> Years of Work Experience</label>
+        <select id="workExperience" required>
+          <option value="">Select experience</option>
+          <option value="0-5">0-5 years</option>
+          <option value="5-10">5-10 years</option>
+          <option value="10+">Over 10 years</option>
+        </select>
+        <div class="error-message" id="experienceError">Please select your work experience</div>
+      </div>
+
+      <div class="form-group required full-width">
+        <label><i class="fas fa-star"></i> Expectations</label>
+        <textarea id="participantExpectations" placeholder="What do you hope to gain from this conference?" required></textarea>
+        <div class="error-message" id="expectationsError">Please share your expectations</div>
+      </div>
+
+      <div class="form-group required">
+        <label><i class="fas fa-camera"></i> Passport Photo</label>
+        <div class="file-input-wrapper" id="fileWrapper">
+          <img class="file-preview" id="filePreview" alt="Preview" />
+          <input type="file" id="photoInput" accept="image/*" required />
+          <span class="file-icon"><i class="fas fa-upload"></i></span>
+          <span class="file-label" id="fileLabel">Upload photo</span>
+          <span class="file-remove" id="fileRemove"><i class="fas fa-times-circle"></i></span>
+        </div>
+        <div class="error-message" id="photoError">Please upload a passport photo</div>
+      </div>
+
+      <button class="register-btn" id="registerBtn">
+        <i class="fas fa-user-plus"></i> Register Me
+      </button>
+    </div>
+
+    <div class="required-notice"><i class="fas fa-asterisk" style="color:#b03a3a;"></i> All fields marked with * are required (except date)</div>
+
+    <div class="stats-section">
+      <div class="total-badge">
+        <i class="fas fa-users"></i>
+        <div>
+          <div class="number" id="totalCount">0</div>
+          <div class="label">Total Registered</div>
+        </div>
+      </div>
+      <div class="chart-container" id="chartContainer">
+        <div class="chart-row">
+          <span class="chart-label"><i class="fas fa-university"></i> Commercial Bank</span>
+          <div class="chart-bar-bg"><div class="chart-bar type-commercial" id="barCommercial" style="width:0%">0</div></div>
+          <span class="chart-count" id="countCommercial">0</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label"><i class="fas fa-building"></i> Deposit Taking FI</span>
+          <div class="chart-bar-bg"><div class="chart-bar type-deposit" id="barDeposit" style="width:0%">0</div></div>
+          <span class="chart-count" id="countDeposit">0</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label"><i class="fas fa-store"></i> Non-Deposit Taking FI</span>
+          <div class="chart-bar-bg"><div class="chart-bar type-non-deposit" id="barNonDeposit" style="width:0%">0</div></div>
+          <span class="chart-count" id="countNonDeposit">0</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label"><i class="fas fa-credit-card"></i> Payment System Provider</span>
+          <div class="chart-bar-bg"><div class="chart-bar type-payment" id="barPayment" style="width:0%">0</div></div>
+          <span class="chart-count" id="countPayment">0</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label"><i class="fas fa-coins"></i> Money Lender</span>
+          <div class="chart-bar-bg"><div class="chart-bar type-lender" id="barLender" style="width:0%">0</div></div>
+          <span class="chart-count" id="countLender">0</span>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label"><i class="fas fa-ellipsis-h"></i> Other</span>
+          <div class="chart-bar-bg"><div class="chart-bar type-other" id="barOther" style="width:0%">0</div></div>
+          <span class="chart-count" id="countOther">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: ID CARD -->
+  <div class="tab-content" id="tab-idcard">
+    <div class="id-card-container">
+      <div style="width:100%;max-width:420px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <div style="flex:1;min-width:180px;">
+          <label style="font-size:0.75rem;font-weight:600;text-transform:uppercase;color:#1f4459;display:block;margin-bottom:4px;">
+            <i class="fas fa-calendar-alt"></i> Event Name
+          </label>
+          <input type="text" id="eventNameInput" value="Bank of Zambia Legal Symposium" style="width:100%;padding:0.7rem 1rem;border:2px solid rgba(31,123,140,0.2);border-radius:40px;font-size:0.95rem;background:rgba(255,255,255,0.7);" />
+        </div>
+        <button class="print-btn" id="printIdCardBtn" style="margin-top:20px;">
+          <i class="fas fa-print"></i> Print ID Card
+        </button>
+      </div>
+
+      <div id="idCardDisplay">
+        <div class="id-card-no-data">
+          <i class="fas fa-id-card"></i>
+          <h3>No Registration Found</h3>
+          <p>Please register first to generate your ID card.</p>
+          <button class="register-btn" onclick="document.querySelector('[data-tab=\\'register\\']').click();" style="margin-top:1rem;">
+            <i class="fas fa-user-plus"></i> Go to Registration
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: FEEDBACK (Hidden until registration) -->
+  <div class="tab-content" id="tab-feedback">
+    <div class="feedback-form" id="feedbackFormContainer">
+      <h2><i class="fas fa-comment-dots"></i> Event Feedback</h2>
+      <p class="sub-text">We value your opinion! Please share your experience at the Bank of Zambia Legal Symposium.</p>
+      
+      <div id="feedbackContent">
+        <div class="form-group">
+          <label><i class="fas fa-star"></i> Overall Rating</label>
+          <div class="rating-group" id="ratingGroup">
+            <input type="radio" name="rating" id="rating1" value="1">
+            <label for="rating1"><span class="star">★</span> 1</label>
+            <input type="radio" name="rating" id="rating2" value="2">
+            <label for="rating2"><span class="star">★</span> 2</label>
+            <input type="radio" name="rating" id="rating3" value="3">
+            <label for="rating3"><span class="star">★</span> 3</label>
+            <input type="radio" name="rating" id="rating4" value="4">
+            <label for="rating4"><span class="star">★</span> 4</label>
+            <input type="radio" name="rating" id="rating5" value="5">
+            <label for="rating5"><span class="star">★</span> 5</label>
+          </div>
+          <div class="error-message" id="ratingError">Please select a rating</div>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-thumbs-up"></i> What did you like most?</label>
+          <textarea id="feedbackLikes" placeholder="e.g. The speakers, networking opportunities, venue, etc." rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-thumbs-down"></i> What could be improved?</label>
+          <textarea id="feedbackImprovements" placeholder="e.g. More time for Q&A, better catering, etc." rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-lightbulb"></i> Suggestions for future events</label>
+          <textarea id="feedbackSuggestions" placeholder="Any ideas for next year's symposium?" rows="3"></textarea>
+        </div>
+
+        <button class="feedback-submit" id="feedbackSubmitBtn">
+          <i class="fas fa-paper-plane"></i> Submit Feedback
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN SECTION -->
+  <div class="admin-section" id="adminSection">
+    <div class="admin-section-header" id="adminSectionToggle">
+      <i class="fas fa-user-shield"></i>
+      <h3>Admin Panel</h3>
+      <span style="font-size:0.8rem;color:#8a9aa8;font-weight:400;">(Manage participants, export data, generate demo)</span>
+      <i class="fas fa-chevron-down toggle-icon" id="adminToggleIcon"></i>
+    </div>
+    <div class="admin-content" id="adminContent">
+      <div class="toolbar">
+        <div class="btn-group-toolbar">
+          <button class="gen-btn" id="generateBtn">
+            <i class="fas fa-users-cog"></i> Generate Demo
+          </button>
+          <button class="clear-btn" id="clearBtn">
+            <i class="fas fa-trash-alt"></i> Clear All
+          </button>
+          <button class="export-btn" id="exportBtn">
+            <i class="fas fa-file-csv"></i> Export CSV
+          </button>
+          <button class="logout-btn" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>Title</th>
+              <th>Name</th>
+              <th>Organisation</th>
+              <th>Institution</th>
+              <th>Type</th>
+              <th>License</th>
+              <th>Position</th>
+              <th>Dept</th>
+              <th>Email</th>
+              <th>Contact</th>
+              <th>Alt</th>
+              <th>Conference Date</th>
+              <th>Experience</th>
+              <th>Expectations</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr class="empty-row">
+              <td colspan="15">
+                <i class="fas fa-arrow-right" style="margin-right:12px;"></i>
+                Register above or click "Generate Demo"
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-hint">
+    <span class="footer-note"><i class="fas fa-check-circle" style="color:#1f7b8c;"></i> Registration confirmation via email</span>
+    <span class="footer-note"><i class="fas fa-envelope" style="color:#2d6b4a;"></i> Email confirmation sent on registration</span>
+    <span class="footer-note"><i class="fas fa-chart-bar" style="color:#1f7b8c;"></i> Chart shows Institution Types</span>
+    <span class="footer-note"><i class="fas fa-qrcode" style="color:#1f7b8c;"></i> Scan QR to register</span>
+    <span class="footer-note"><i class="fas fa-database" style="color:#1f7b8c;"></i> <span id="institutionCount">0</span> institutions loaded</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    // ===== CONFIG =====
+    const ADMIN_PASSWORD = 'Pickles%4321';
+    const STORAGE_KEY = 'eventRegParticipants';
+    const EVENT_NAME_KEY = 'eventRegEventName';
+    const FEEDBACK_KEY = 'eventRegFeedback';
+    const GROUP_EMAIL = 'LEGALSYMPOSIUM@BOZ.ZM';
+
+    // ===== STATE =====
+    let participants = [];
+    let currentPhotoDataURL = null;
+    let currentPhotoFileName = null;
+    let eventName = localStorage.getItem(EVENT_NAME_KEY) || 'Bank of Zambia Legal Symposium';
+    let isAdmin = false;
+    let isRegistered = false;
+
+    // ===== INSTITUTION DATA =====
+    const institutionData = [
+      { name: "A-Plus Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "AB BANK", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "AB BANK ZAMBIA LIMITED", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "ABSA BANK", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "ABSA BANK ZAMBIA PLC", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "ACCESS BANK", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "ACCESS BANK ZAMBIA LIMITED", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "Access Financial Services Limited", type: "Liquidated Institutions", license: "Liquidated Institutions" },
+      { name: "Access Leasing Company Limited", type: "Liquidated Institutions", license: "Liquidated Institutions" },
+      { name: "Agora Microfinance Zambia Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Agricultural Leasing Company Zambia Limited", type: "Leasing and Finance Companies", license: "Leasing and Finance Companies" },
+      { name: "Airtel Mobile Commerce Zambia Limited", type: "Payment System Institution", license: "Mobile Payments Solution (Mobile Payment services ), Money Transmission Services" },
+      { name: "ALS Capital Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Amachi Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "ASA Microfinance Zambia Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "B and C Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "B-Square Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "BANK OF CHINA", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "BANK OF CHINA (ZAMBIA) LIMITED", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "Bank of Zambia", type: "Payment System Institution", license: "ZIPSS/RTGS" },
+      { name: "Base Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "BAYPORT FINANCIAL SERVICES LIMITED", type: "Deposit Taking Non-Bank", license: "Deposit Taking Non-Banks" },
+      { name: "BAYPORT FINANCIAL SERVICES LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "BEELINE FINTECH LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "Best Link Bureau de Change", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Bimm Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "BIU Capital Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Bridging Gap Solutions Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "BROADPAY ZAMBIA LIMITED", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Bullion Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "C & A Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Casha Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Cellulant", type: "Payment System Institution", license: "Switching services" },
+      { name: "CETZAM", type: "Liquidated Institutions", license: "Liquidated Institutions" },
+      { name: "CFB Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "CGRATE ZAMBIA LIMITED", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Challenge Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Chibuyu Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Chibuyu Financing Company Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "CirclePay Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "CITIBANK", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "CITIBANK ZAMBIA LIMITED", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "City Bureau de Change Limited (Formerly Mutumbi Bureau de Change)", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Commercial Capital Corporation Limited", type: "Liquidated Institutions", license: "Liquidated Institutions" },
+      { name: "Commercial Leasing Zambia Limited", type: "Liquidated Institutions", license: "Liquidated Institutions" },
+      { name: "Craft Solutions IT Zambia Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Credit Reference Bureau Africa Limited", type: "Credit Reference Bureax", license: "Credit Reference Bureax" },
+      { name: "Crystal Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Desire Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Development Bank of Zambia", type: "Development Finance Institutions", license: "Development Finance Institutions" },
+      { name: "DigitalPaygo", type: "Payment System Institution", license: "Payment Aggregation, Payment gateway, Payment integration" },
+      { name: "Dilt Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Dimes Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Dondou Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "ECOBANK", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "ECOBANK ZAMBIA LIMITED", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "Effectivo Innovations Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "El Thomas Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Eleazar Financial Services Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Elipa Zambia Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Emerald Finance Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Excel Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Fair Choice Finance Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Financial Transaction Services Zambia Limited", type: "Payment System Institution", license: "Switching" },
+      { name: "FINCA ZAMBIA LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "FINCA ZAMBIA LIMITED", type: "Deposit Taking Non-Bank", license: "Deposit Taking Non-Banks" },
+      { name: "Finclude Zambia Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "FIRST ALLIANCE BANK", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "FIRST ALLIANCE BANK ZAMBIA LIMITED", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "FIRST CAPITAL BANK", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "FIRST CAPITAL BANK ZAMBIA", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "FIRST NATIONAL BANK", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "FIRST NATIONAL BANK ZAMBIA LIMITED", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "Flex Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Flutterwave Zambia Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "FMC Finance Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Forex Master Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Genesis Finance Limited", type: "Liquidated Institutions", license: "Liquidated Institutions" },
+      { name: "GIGX TECHNOLOGIES LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "Golden Coin Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Goldfield Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Goodfellow Digital Ltd", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Goodfellow Finance Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Gray Pages Financial Services Limited", type: "Liquidated Institutions", license: "Liquidated Institutions" },
+      { name: "Great North Credit Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "GUILDER PAYMENT SOLUTIONS LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "Hibiscus FX Bureau de change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Hobbiton Technologies Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "INCLUSIVE MONEY TECHNOLOGY LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "Inde Credit Limited", type: "Leasing and Finance Companies", license: "Leasing and Finance Companies" },
+      { name: "INDO ZAMBIA BANK", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "INDO-ZAMBIA BANK LIMITED", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "InstaCom Payment Solutions Zambia Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "INSTAPAY AFRICORP LIMITED", type: "Payment System Institution", license: "Money Transfer Services" },
+      { name: "Izwe Loans Zambia Plc", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Izwe Loans Zambia Public Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "J and A Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "JABU WALLET LIMITED", type: "Payment System Institution", license: "Mobile Wallet Solutions" },
+      { name: "JIT Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "JUMO Zambia Limited", type: "Leasing and Finance Companies", license: "Leasing and Finance Companies" },
+      { name: "JustTap Payments Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Kasinja Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "KCool Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Khobili Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Khondwani Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Kukumba Solutions Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Lawak Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "LinkNet Zambia Limited", type: "Payment System Institution", license: "Enterprise Messaging, Financial Transaction Processing, Mobile Wallet Solutions, Payment infrastructure delivery, Payments technology" },
+      { name: "Liquidity Solutions Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "LOLC FINANCE LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "LOLC FINANCE ZAMBIA", type: "Deposit Taking Non-Bank", license: "Deposit Taking Non-Banks" },
+      { name: "LUPIYA PAY LIMITED", type: "Payment System Institution", license: "Mobile Payments Solution (Mobile Payment services ), Payment Services" },
+      { name: "MADISON FINANCE COMPANY LIMITED", type: "Deposit Taking Non-Bank", license: "Deposit Taking Non-Banks" },
+      { name: "MADISON FINANCE COMPANY LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "MASTT Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Meanwood Finance Corporation Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Megabyte Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "MICRO FINANCE ZAMBIA LIMITED", type: "Deposit Taking Non-Bank", license: "Deposit Taking Non-Banks" },
+      { name: "MICROFINANCE ZAMBIA LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "Microloan Foundation Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "MKB Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "MONYGLOB PTY LIMITED", type: "Payment System Institution", license: "Money Transfer Services" },
+      { name: "MTN MOBILE MONEY LIMITED", type: "Payment System Institution", license: "Electronic Money Issuance" },
+      { name: "MUKURU MONEY TRANSFER LIMITED", type: "Payment System Institution", license: "Money Transfer Services" },
+      { name: "Mwilanga Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "My Queen's Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "MYPAY FINANCIAL SOLUTIONS LIMITED", type: "Payment System Institution", license: "E-money Issuer" },
+      { name: "MYTALU ZAMBIA LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "NATIONAL SAVINGS AND CREDIT BANK", type: "Payment System Institution", license: "Financial Transaction Processing" },
+      { name: "NATIONAL SAVINGS AND CREDIT BANK", type: "Deposit Taking Non-Bank", license: "Deposit Taking Non-Banks" },
+      { name: "Nchanga Financial Services Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "NECOR TRANSTECH LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "NetOne Payment Systems Limited", type: "Payment System Institution", license: "Payment processing services using QR code/ USSD" },
+      { name: "Nsano Zambia Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "NTC Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Olympus Tech Pay Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Orbit Bureau de Change", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Pacific Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Pamoo Bureau de Change", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Pan African Building Society (PABS)", type: "Liquidated Institutions", license: "Liquidated Institutions" },
+      { name: "PAYCODE ZAMBIA LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "Paynow Zambia Limited", type: "Payment System Institution", license: "Payment Processing" },
+      { name: "PayScan Zambia Technologies Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "PDN Bureau de Change", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Perfectlink Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Plation Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "POSTDOTNET ZAMBIA LIMITED", type: "Payment System Institution", license: "Money Transfer Services" },
+      { name: "Prestige Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Prestwood Payment Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Primenet Solutions Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "ProBASE Limited", type: "Payment System Institution", license: "Payment Aggregation, Payment gateway, Payment integration" },
+      { name: "PULSE FINANCIAL SERVICES LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "PULSE FINANCIAL SERVICES LIMITED T/A ENTREPRENUEURS FINANCIAL CENTRE", type: "Deposit Taking Non-Bank", license: "Deposit Taking Non-Banks" },
+      { name: "Quantum FX Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "RADOX Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Real Pay Zambia Limited", type: "Payment System Institution", license: "Payment System - Direct Debit Solution/ Online Payment Card Acceptance" },
+      { name: "REDSTONE ZAMBIA LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "Robert & Syls Microcredit Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "RORAIMA PAYMENT SERVICES ZAMBIA LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "Sabipay Technologies Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "SAMAFRICA ONLINE ZAMBIA LIMITED", type: "Payment System Institution", license: "E-money Issuer" },
+      { name: "Sammic Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Savannafin Technologies Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Sigma Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "SMARTPAY SOLUTIONS LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "SMILEFIN TECHNOLOGIES LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "Southern Comfort Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "SPARGRIS ZAMBIA LIMITED", type: "Payment System Institution", license: "E-money Issuer, Payment Aggregation" },
+      { name: "SPECTRUM CORPORATE SERVICES LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "Stallion Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "STANBIC BANK", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "STANBIC BANK ZAMBIA LIMITED", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "STANDARD CHARTERED BANK", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "STANDARD CHARTERED BANK PLC", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "Struts Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Superstar Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Techmasters Zambia Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Top Rate Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Trade Vest Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Travelex Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Tumeny Payments Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Unifi Credit Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Unifinance Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "UNION 54 LIMITED", type: "Payment System Institution", license: "E-money Issuer" },
+      { name: "UNITED BANK FOR AFRICA", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "UNITED BANK FOR AFRICA ZAMBIA LIMITED", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "Vermak Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "VIRTUAL SPACE ZAMBIA LIMITED", type: "Payment System Institution", license: "Payment Services" },
+      { name: "VISION FUND ZAMBIA LIMITED", type: "Deposit Taking Non-Bank", license: "Deposit Taking Non-Banks" },
+      { name: "Vistepan Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Wealth Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "Wirepick Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Xtenda Finance Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "YAFIKA MOBILE MONEY LIMITED", type: "Payment System Institution", license: "Mobile Money" },
+      { name: "YesCash Zambia Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "Zambia Electronic Clearing House Limited", type: "Payment System Institution", license: "CIC, DDACC" },
+      { name: "ZAMBIA INDUSTRIAL COMMERCIAL BANK", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "ZAMBIA INDUSTRIAL COMMERCIAL BANK PLC", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "ZAMBIA NATIONAL BUILDING SOCIETY", type: "Deposit Taking Non-Bank", license: "Deposit Taking Non-Banks" },
+      { name: "ZAMBIA NATIONAL BUILDING SOCIETY", type: "Payment System Institution", license: "Payment Services" },
+      { name: "ZAMBIA NATIONAL COMMERCIAL BANK PLC", type: "Commercial Bank", license: "Commercial Banks" },
+      { name: "ZAMBIA POSTAL SERVICES CORPORATION", type: "Payment System Institution", license: "Money Transfer Services" },
+      { name: "Zambian Home Loans Limited", type: "Leasing and Finance Companies", license: "Leasing and Finance Companies" },
+      { name: "Zambou Financial Services Limited", type: "Microfinance Institutions", license: "Microfinance Institutions" },
+      { name: "ZamLink eSwitch Zambia Limited", type: "Payment System Institution", license: "Switching services" },
+      { name: "Zampost Microfinance", type: "Liquidated Institutions", license: "Liquidated Institutions" },
+      { name: "ZAMTEL MOBILE MONEY LIMITED", type: "Payment System Institution", license: "E-money Issuer" },
+      { name: "ZANACO", type: "Payment System Institution", license: "CIC, DDACC, ZIPSS/RTGS" },
+      { name: "Zanwiche Bureau de Change Limited", type: "Bureaux De Change", license: "Bureaux De Change" },
+      { name: "ZED-Fin Financial Services", type: "Leasing and Finance Companies", license: "Leasing and Finance Companies" },
+      { name: "ZOONA TRANSACTIONS ZAMBIA LIMITED", type: "Payment System Institution", license: "Electronic Money Issuance" },
+      { name: "Zoykpay Limited", type: "Payment System Institution", license: "Payment Aggregation" },
+      { name: "Zynle Technologies", type: "Payment System Institution", license: "Payment Aggregation" }
+    ];
+
+    // Add "Other" option
+    institutionData.push({ name: "Other (please specify)", type: "", license: "" });
+
+    institutionData.sort((a, b) => a.name.localeCompare(b.name));
+
+    // ===== DOM REFS =====
+    const nameInput = document.getElementById('participantName');
+    const titleSelect = document.getElementById('participantTitle');
+    const orgInput = document.getElementById('participantOrg');
+    const institutionSelect = document.getElementById('institutionSelect');
+    const institutionType = document.getElementById('institutionType');
+    const licenseType = document.getElementById('licenseType');
+    const positionInput = document.getElementById('participantPosition');
+    const departmentInput = document.getElementById('participantDepartment');
+    const emailInput = document.getElementById('participantEmail');
+    const phoneInput = document.getElementById('participantPhone');
+    const altPhoneInput = document.getElementById('participantAltPhone');
+    const conferenceDate = document.getElementById('conferenceDate');
+    const workExperience = document.getElementById('workExperience');
+    const expectationsInput = document.getElementById('participantExpectations');
+    const photoInput = document.getElementById('photoInput');
+    const fileWrapper = document.getElementById('fileWrapper');
+    const fileLabel = document.getElementById('fileLabel');
+    const filePreview = document.getElementById('filePreview');
+    const fileRemove = document.getElementById('fileRemove');
+    const registerBtn = document.getElementById('registerBtn');
+    const selectLoading = document.getElementById('selectLoading');
+    const institutionCountEl = document.getElementById('institutionCount');
+    const eventNameInput = document.getElementById('eventNameInput');
+    const printIdCardBtn = document.getElementById('printIdCardBtn');
+    const idCardDisplay = document.getElementById('idCardDisplay');
+    const totalCountEl = document.getElementById('totalCount');
+    const barCommercial = document.getElementById('barCommercial');
+    const barDeposit = document.getElementById('barDeposit');
+    const barNonDeposit = document.getElementById('barNonDeposit');
+    const barPayment = document.getElementById('barPayment');
+    const barLender = document.getElementById('barLender');
+    const barOther = document.getElementById('barOther');
+    const countCommercial = document.getElementById('countCommercial');
+    const countDeposit = document.getElementById('countDeposit');
+    const countNonDeposit = document.getElementById('countNonDeposit');
+    const countPayment = document.getElementById('countPayment');
+    const countLender = document.getElementById('countLender');
+    const countOther = document.getElementById('countOther');
+    const qrContainer = document.getElementById('qrcode');
+    const qrUrlDisplay = document.getElementById('qrUrlDisplay');
+    const qrDownloadBtn = document.getElementById('qrDownloadBtn');
+    const tbody = document.getElementById('tableBody');
+    const feedbackTabBtn = document.getElementById('feedbackTabBtn');
+    const feedbackSubmitBtn = document.getElementById('feedbackSubmitBtn');
+    const feedbackLikes = document.getElementById('feedbackLikes');
+    const feedbackImprovements = document.getElementById('feedbackImprovements');
+    const feedbackSuggestions = document.getElementById('feedbackSuggestions');
+    const ratingError = document.getElementById('ratingError');
+
+    // Error elements
+    const titleError = document.getElementById('titleError');
+    const nameError = document.getElementById('nameError');
+    const orgError = document.getElementById('orgError');
+    const institutionError = document.getElementById('institutionError');
+    const positionError = document.getElementById('positionError');
+    const departmentError = document.getElementById('departmentError');
+    const emailError = document.getElementById('emailError');
+    const phoneError = document.getElementById('phoneError');
+    const dateError = document.getElementById('dateError');
+    const experienceError = document.getElementById('experienceError');
+    const expectationsError = document.getElementById('expectationsError');
+    const photoError = document.getElementById('photoError');
+
+    const toast = document.getElementById('toast');
+    const toastIcon = document.getElementById('toastIcon');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // Admin elements
+    const adminLoginOverlay = document.getElementById('adminLoginOverlay');
+    const adminLoginInput = document.getElementById('adminLoginInput');
+    const adminLoginBtn = document.getElementById('adminLoginBtn');
+    const adminLoginCancel = document.getElementById('adminLoginCancel');
+    const loginError = document.getElementById('loginError');
+    const adminLoginTabBtn = document.getElementById('adminLoginTabBtn');
+    const adminSection = document.getElementById('adminSection');
+    const adminIndicator = document.getElementById('adminIndicator');
+    const generateBtn = document.getElementById('generateBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const adminSectionToggle = document.getElementById('adminSectionToggle');
+    const adminContent = document.getElementById('adminContent');
+    const adminToggleIcon = document.getElementById('adminToggleIcon');
+
+    // ===== TABS =====
+    document.querySelectorAll('.tab-btn:not(#adminLoginTabBtn)').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn:not(#adminLoginTabBtn)').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+        if (this.dataset.tab === 'idcard') {
+          renderIdCard();
+        }
+      });
+    });
+
+    // ===== POPULATE INSTITUTION DROPDOWN =====
+    function populateInstitutionDropdown() {
+      institutionSelect.innerHTML = '<option value="">-- Select your institution --</option>';
+      institutionData.forEach(inst => {
+        const option = document.createElement('option');
+        option.value = inst.name;
+        option.textContent = inst.name;
+        option.dataset.type = inst.type;
+        option.dataset.license = inst.license;
+        institutionSelect.appendChild(option);
+      });
+      institutionCountEl.textContent = institutionData.length;
+      selectLoading.style.display = 'none';
+    }
+
+    // ===== AUTO-POPULATE TYPE AND LICENSE + handle "Other" =====
+    function handleInstitutionChange() {
+      const selectedOption = institutionSelect.options[institutionSelect.selectedIndex];
+      const value = institutionSelect.value;
+      
+      if (value === 'Other (please specify)') {
+        institutionType.disabled = false;
+        licenseType.disabled = false;
+        institutionType.placeholder = 'Enter institution type';
+        licenseType.placeholder = 'Enter license type';
+        institutionType.value = '';
+        licenseType.value = '';
+        institutionType.classList.add('editable');
+        licenseType.classList.add('editable');
+        institutionType.required = true;
+        licenseType.required = true;
+      } else if (value) {
+        institutionType.disabled = true;
+        licenseType.disabled = true;
+        institutionType.value = selectedOption.dataset.type || '';
+        licenseType.value = selectedOption.dataset.license || '';
+        institutionType.placeholder = 'Will auto-populate';
+        licenseType.placeholder = 'Will auto-populate';
+        institutionType.classList.remove('editable');
+        licenseType.classList.remove('editable');
+        institutionType.required = false;
+        licenseType.required = false;
+        institutionType.classList.remove('error');
+        licenseType.classList.remove('error');
+      } else {
+        institutionType.value = '';
+        licenseType.value = '';
+        institutionType.disabled = true;
+        licenseType.disabled = true;
+        institutionType.placeholder = 'Will auto-populate';
+        licenseType.placeholder = 'Will auto-populate';
+        institutionType.required = false;
+        licenseType.required = false;
+      }
+    }
+
+    institutionSelect.addEventListener('change', handleInstitutionChange);
+
+    // ===== QR CODE for Registration =====
+    function generateQRCode(url) {
+      qrContainer.innerHTML = '';
+      new QRCode(qrContainer, {
+        text: url,
+        width: 128,
+        height: 128,
+        colorDark: "#0b2a3c",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+      qrUrlDisplay.textContent = url;
+    }
+
+    function getCurrentPageURL() {
+      return window.location.href.split('?')[0];
+    }
+
+    function downloadQRCode() {
+      const canvas = qrContainer.querySelector('canvas');
+      if (!canvas) {
+        showToast('⚠️ QR code not ready. Please wait.', 'error');
+        return;
+      }
+      const link = document.createElement('a');
+      link.download = 'event_registration_qr.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('✅ QR code downloaded!', 'success');
+    }
+
+    // ===== TOAST =====
+    function showToast(message, type = 'success') {
+      toastIcon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+      toastMessage.textContent = message;
+      toast.className = 'toast show ' + type;
+      setTimeout(() => toast.classList.remove('show'), 5000);
+    }
+
+    // ===== EMAIL SERVICE =====
+    function sendConfirmationEmail(participant) {
+      return new Promise((resolve) => {
+        console.log('📧 Sending confirmation email to:', participant.email);
+        console.log('📧 Subject: Event Registration Confirmation');
+        console.log('📧 Body:', generateEmailBody(participant));
+        console.log(`📧 Sending notification to group: ${GROUP_EMAIL}`);
+        setTimeout(() => resolve(true), 800);
+      });
+    }
+
+    function generateEmailBody(p) {
+      return `
+        Dear ${p.title} ${p.name},
+
+        Thank you for registering for ${eventName}!
+
+        Your registration has been confirmed with the following details:
+
+        ────────────────────────────────
+        Registration Details:
+        ────────────────────────────────
+        Title:          ${p.title}
+        Name:           ${p.name}
+        Organisation:   ${p.organisation}
+        Institution:    ${p.institutionName}
+        Type:           ${p.institutionType}
+        License:        ${p.licenseType}
+        Position:       ${p.position}
+        Department:     ${p.department}
+        Email:          ${p.email}
+        Contact:        ${p.phone}
+        Alternative:    ${p.altPhone || 'Not provided'}
+        Conference:     ${p.conferenceDate || 'Not specified'}
+        Experience:     ${p.workExperience}
+        Expectations:   ${p.expectations}
+        Registration:   Confirmed ✓
+        ────────────────────────────────
+
+        You can print your ID Card from the "My ID Card" tab.
+        After registration, you'll have access to the Feedback tab to share your thoughts.
+
+        We look forward to seeing you at the event!
+
+        Best regards,
+        The Event Team
+      `;
+    }
+
+    // ===== HELPERS =====
+    const getRandomItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const getRandomEmail = (fn, ln) => `${fn.toLowerCase()}.${ln.toLowerCase()}${Math.floor(Math.random() * 100)}@${getRandomItem(['gmail.com','yahoo.com','outlook.com','company.com'])}`;
+    const getRandomPhone = () => `+1 ${Math.floor(Math.random()*900)+100} ${Math.floor(Math.random()*900)+100} ${Math.floor(Math.random()*9000)+1000}`;
+    const getRandomDate = () => {
+      const d = new Date(2026, Math.floor(Math.random()*6)+1, Math.floor(Math.random()*28)+1);
+      return d.toISOString().split('T')[0];
+    };
+
+    function generateRandomAvatar(name) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 80;
+      canvas.height = 80;
+      const ctx = canvas.getContext('2d');
+      const colors = ['#1f7b8c', '#2d6b4a', '#b87a4a', '#4a6a8a', '#8a5d3b', '#5b9bb0', '#6abf8a', '#dba57a'];
+      ctx.fillStyle = getRandomItem(colors);
+      ctx.beginPath();
+      ctx.arc(40, 40, 40, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'white';
+      ctx.font = 'bold 30px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+      ctx.fillText(initials || '?', 40, 42);
+      return canvas.toDataURL('image/png');
+    }
+
+    function generateRandomParticipant() {
+      const fn = getRandomItem(["Amara","Liam","Zara","Elena","Mateo","Sofia","Kai","Leila","Noah","Maya"]);
+      const ln = getRandomItem(["Chen","Rodriguez","Smith","Kim","Patel","Wang","Jones","Garcia","Martinez","Lee"]);
+      const name = `${fn} ${ln}`;
+      const titles = ['Mr', 'Mrs', 'Dr', 'Ms'];
+      const expOptions = ['0-5', '5-10', '10+'];
+      const inst = Math.random() > 0.9 ? { name: "Other (please specify)", type: "Custom Type", license: "Custom License" } : getRandomItem(institutionData);
+      return {
+        title: getRandomItem(titles),
+        name,
+        organisation: getRandomItem(["Quantum Dynamics","Nexus Global","Apex Innovations","Stellar Solutions","Pioneer Group"]),
+        institutionName: inst.name,
+        institutionType: inst.type || "Other",
+        licenseType: inst.license || "N/A",
+        position: getRandomItem(["CEO","Director","Manager","Analyst","Consultant"]),
+        department: getRandomItem(["Finance","IT","HR","Operations","Sales"]),
+        email: getRandomEmail(fn, ln),
+        phone: getRandomPhone(),
+        altPhone: Math.random() > 0.4 ? getRandomPhone() : '',
+        conferenceDate: Math.random() > 0.3 ? getRandomDate() : '',
+        workExperience: getRandomItem(expOptions),
+        expectations: getRandomItem(["Networking with industry leaders","Learning about emerging technologies","Exploring business partnerships","Gaining industry insights"]),
+        photo: generateRandomAvatar(name),
+        registeredAt: new Date().toISOString()
+      };
+    }
+
+    // ===== LOCAL STORAGE =====
+    function saveToStorage() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(participants)); } catch(e) {}
+      try { localStorage.setItem(EVENT_NAME_KEY, eventName); } catch(e) {}
+    }
+
+    function loadFromStorage() {
+      try {
+        const data = localStorage.getItem(STORAGE_KEY);
+        if (data) { participants = JSON.parse(data); return true; }
+      } catch(e) {}
+      return false;
+    }
+
+    // ===== VALIDATION =====
+    function clearErrors() {
+      document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+      document.querySelectorAll('.form-group input, .form-group select, .form-group textarea, .file-input-wrapper')
+        .forEach(el => el.classList.remove('error'));
+    }
+
+    function showError(input, errorEl) {
+      input.classList.add('error');
+      errorEl.classList.add('show');
+    }
+
+    function validateForm() {
+      let isValid = true;
+      clearErrors();
+
+      if (!titleSelect.value) { showError(titleSelect, titleError); isValid = false; }
+      if (!nameInput.value.trim()) { showError(nameInput, nameError); isValid = false; }
+      if (!orgInput.value.trim()) { showError(orgInput, orgError); isValid = false; }
+      if (!institutionSelect.value) { showError(institutionSelect, institutionError); isValid = false; }
+      
+      if (institutionSelect.value === 'Other (please specify)') {
+        if (!institutionType.value.trim()) { showError(institutionType, institutionError); isValid = false; }
+        if (!licenseType.value.trim()) { showError(licenseType, institutionError); isValid = false; }
+      }
+      
+      if (!positionInput.value.trim()) { showError(positionInput, positionError); isValid = false; }
+      if (!departmentInput.value.trim()) { showError(departmentInput, departmentError); isValid = false; }
+
+      const email = emailInput.value.trim();
+      if (!email || !email.includes('@') || !email.includes('.')) { showError(emailInput, emailError); isValid = false; }
+
+      if (!phoneInput.value.trim()) { showError(phoneInput, phoneError); isValid = false; }
+      if (!workExperience.value) { showError(workExperience, experienceError); isValid = false; }
+      if (!expectationsInput.value.trim()) { showError(expectationsInput, expectationsError); isValid = false; }
+      if (!currentPhotoDataURL) { fileWrapper.classList.add('error'); photoError.classList.add('show'); isValid = false; }
+
+      return isValid;
+    }
+
+    // ===== PHOTO HANDLING =====
+    function handlePhotoSelect(file) {
+      if (!file) { resetPhoto(); return; }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentPhotoDataURL = e.target.result;
+        currentPhotoFileName = file.name;
+        filePreview.src = currentPhotoDataURL;
+        filePreview.classList.add('show');
+        fileLabel.textContent = file.name;
+        fileWrapper.classList.add('has-file');
+        fileWrapper.classList.remove('error');
+        photoError.classList.remove('show');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetPhoto() {
+      currentPhotoDataURL = null;
+      currentPhotoFileName = null;
+      filePreview.classList.remove('show');
+      filePreview.src = '';
+      fileLabel.textContent = 'Upload photo';
+      fileWrapper.classList.remove('has-file');
+      fileWrapper.classList.remove('error');
+      photoError.classList.remove('show');
+      photoInput.value = '';
+    }
+
+    photoInput.addEventListener('change', function() {
+      if (this.files && this.files[0]) handlePhotoSelect(this.files[0]);
+    });
+    fileRemove.addEventListener('click', function(e) { e.stopPropagation(); resetPhoto(); });
+    fileWrapper.addEventListener('click', function(e) {
+      if (e.target.closest('.file-remove')) return;
+      photoInput.click();
+    });
+
+    // ===== UPDATE CHART =====
+    function updateChart() {
+      const counts = {
+        commercial: 0,
+        deposit: 0,
+        nonDeposit: 0,
+        payment: 0,
+        lender: 0,
+        other: 0
+      };
+
+      participants.forEach(p => {
+        const type = p.institutionType || '';
+        if (type === 'Commercial Bank') counts.commercial++;
+        else if (type === 'Deposit Taking Non-Bank') counts.deposit++;
+        else if (type === 'Microfinance Institutions') counts.nonDeposit++;
+        else if (type === 'Payment System Institution') counts.payment++;
+        else if (type === 'Bureaux De Change' || type === 'Money Lender') counts.lender++;
+        else counts.other++;
+      });
+
+      const total = participants.length;
+      totalCountEl.textContent = total;
+
+      const bars = {
+        commercial: { el: barCommercial, countEl: countCommercial },
+        deposit: { el: barDeposit, countEl: countDeposit },
+        nonDeposit: { el: barNonDeposit, countEl: countNonDeposit },
+        payment: { el: barPayment, countEl: countPayment },
+        lender: { el: barLender, countEl: countLender },
+        other: { el: barOther, countEl: countOther }
+      };
+
+      Object.keys(bars).forEach(key => {
+        const count = counts[key];
+        const percent = total > 0 ? Math.max(5, (count / total) * 100) : 0;
+        bars[key].el.style.width = total > 0 ? `${percent}%` : '0%';
+        bars[key].el.textContent = count > 0 ? count : '';
+        bars[key].countEl.textContent = count;
+      });
+    }
+
+    // ===== ID CARD =====
+    function renderIdCard() {
+      const eventNameValue = eventNameInput.value.trim() || 'Bank of Zambia Legal Symposium';
+      eventName = eventNameValue;
+      saveToStorage();
+
+      let participant = null;
+      if (participants.length > 0) {
+        participant = participants[participants.length - 1];
+      }
+
+      if (!participant) {
+        idCardDisplay.innerHTML = `
+          <div class="id-card-no-data">
+            <i class="fas fa-id-card"></i>
+            <h3>No Registration Found</h3>
+            <p>Please register first to generate your ID card.</p>
+            <button class="register-btn" onclick="document.querySelector('[data-tab=\\'register\\']').click();" style="margin-top:1rem;">
+              <i class="fas fa-user-plus"></i> Go to Registration
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const photoHtml = participant.photo 
+        ? `<img src="${participant.photo}" class="id-card-photo" alt="Photo" />`
+        : `<div class="id-card-photo"><i class="fas fa-user"></i></div>`;
+
+      const idCardQrId = 'idCardQr_' + Date.now();
+
+      idCardDisplay.innerHTML = `
+        <div class="id-card" id="idCardToPrint">
+          <div class="id-card-header">
+            <div class="event-name">
+              <i class="fas fa-calendar-alt"></i> ${eventName}
+            </div>
+            <div class="badge-icon">
+              <i class="fas fa-id-badge"></i>
+            </div>
+          </div>
+          <div class="id-card-body">
+            ${photoHtml}
+            <div class="id-card-details">
+              <div>
+                <div class="label"><i class="fas fa-user-tag"></i> Title</div>
+                <div class="value">${participant.title || ''}</div>
+              </div>
+              <div>
+                <div class="label"><i class="fas fa-user"></i> Name</div>
+                <div class="value">${participant.name}</div>
+              </div>
+              <div>
+                <div class="label"><i class="fas fa-building"></i> Organisation</div>
+                <div class="value">${participant.organisation}</div>
+              </div>
+              <div>
+                <div class="label"><i class="fas fa-briefcase"></i> Experience</div>
+                <div class="value">${participant.workExperience || ''} years</div>
+              </div>
+            </div>
+          </div>
+          <div class="id-card-footer">
+            <div class="qr-small" id="${idCardQrId}"></div>
+            <div class="footer-text">
+              <strong>${participant.title || ''} ${participant.name}</strong>
+              <span>${participant.organisation}</span>
+              <span style="display:block;font-size:0.6rem;color:#94a3b8;">${new Date().toLocaleDateString()}</span>
+            </div>
+          </div>
+        </div>
+        <div class="id-card-actions">
+          <button class="print-btn" id="printIdCardBtn2">
+            <i class="fas fa-print"></i> Print ID Card
+          </button>
+          <button class="print-btn" style="background:#2d6b4a;" id="downloadIdCardBtn">
+            <i class="fas fa-download"></i> Download PNG
+          </button>
+        </div>
+      `;
+
+      setTimeout(() => {
+        const qrContainer2 = document.getElementById(idCardQrId);
+        if (qrContainer2) {
+          new QRCode(qrContainer2, {
+            text: getCurrentPageURL(),
+            width: 50,
+            height: 50,
+            colorDark: "#0b2a3c",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        }
+      }, 100);
+
+      document.getElementById('printIdCardBtn2').addEventListener('click', function() {
+        window.print();
+      });
+
+      document.getElementById('downloadIdCardBtn').addEventListener('click', function() {
+        showToast('⚠️ Please use Print to save as PDF.', 'error');
+      });
+    }
+
+    // ===== RENDER TABLE (Admin) =====
+    function renderTable() {
+      if (!participants || participants.length === 0) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="15"><i class="fas fa-arrow-right" style="margin-right:12px;"></i>No participants yet — register above or click "Generate Demo"</td></tr>`;
+        return;
+      }
+
+      let html = '';
+      participants.forEach((p) => {
+        html += `<tr>
+          <td>${p.photo ? `<img src="${p.photo}" class="thumbnail-img" />` : `<div class="no-photo"><i class="fas fa-user"></i></div>`}</td>
+          <td>${p.title || ''}</td>
+          <td>${p.name}</td>
+          <td>${p.organisation}</td>
+          <td>${p.institutionName || '—'}</td>
+          <td>${p.institutionType || '—'}</td>
+          <td>${p.licenseType || '—'}</td>
+          <td>${p.position || '—'}</td>
+          <td>${p.department || '—'}</td>
+          <td>${p.email}</td>
+          <td>${p.phone}</td>
+          <td>${p.altPhone || '—'}</td>
+          <td>${p.conferenceDate || '—'}</td>
+          <td>${p.workExperience || '—'}</td>
+          <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.expectations || '—'}</td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    // ===== FEEDBACK =====
+    function showFeedbackTab() {
+      isRegistered = true;
+      feedbackTabBtn.classList.add('visible');
+      // Auto-switch to feedback tab if user wants
+    }
+
+    function submitFeedback() {
+      const rating = document.querySelector('input[name="rating"]:checked');
+      if (!rating) {
+        ratingError.classList.add('show');
+        return;
+      }
+      ratingError.classList.remove('show');
+
+      const feedbackData = {
+        rating: rating.value,
+        likes: feedbackLikes.value.trim(),
+        improvements: feedbackImprovements.value.trim(),
+        suggestions: feedbackSuggestions.value.trim(),
+        submittedAt: new Date().toISOString(),
+        participant: participants.length > 0 ? participants[participants.length - 1].name : 'Anonymous'
+      };
+
+      // Save feedback to localStorage
+      try {
+        localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedbackData));
+      } catch(e) {}
+
+      // Show thank you
+      const container = document.getElementById('feedbackContent');
+      container.innerHTML = `
+        <div class="feedback-thanks">
+          <i class="fas fa-check-circle"></i>
+          <h3>Thank You for Your Feedback!</h3>
+          <p>Your input helps us improve future events. We appreciate your time.</p>
+          <p style="margin-top:1rem;font-size:0.85rem;color:#8a9aa8;">Rating: ${'★'.repeat(parseInt(rating.value))}${'☆'.repeat(5-parseInt(rating.value))}</p>
+          <button class="register-btn" style="margin-top:1.5rem;" onclick="location.reload();">
+            <i class="fas fa-redo"></i> Submit Another
+          </button>
+        </div>
+      `;
+      
+      showToast('✅ Feedback submitted successfully!', 'success');
+    }
+
+    // ===== ACTIONS =====
+    async function addParticipant(data) {
+      const participant = {
+        ...data,
+        photo: data.photo,
+        registeredAt: new Date().toISOString()
+      };
+      participants.push(participant);
+      saveToStorage();
+      updateChart();
+      if (isAdmin) renderTable();
+      await sendConfirmationEmail(participant);
+      
+      // Show feedback tab after registration
+      showFeedbackTab();
+      
+      showToast(`✅ Confirmation email sent to ${data.email}`, 'success');
+      return true;
+    }
+
+    function generateDemo() {
+      const count = Math.floor(Math.random() * 10) + 5;
+      for (let i = 0; i < count; i++) participants.push(generateRandomParticipant());
+      saveToStorage();
+      updateChart();
+      renderTable();
+      showFeedbackTab();
+      showToast(`✅ ${count} demo participants generated!`, 'success');
+    }
+
+    function clearAll() {
+      if (participants.length === 0) return;
+      if (confirm('Clear all participants?')) {
+        participants = [];
+        saveToStorage();
+        updateChart();
+        renderTable();
+        isRegistered = false;
+        feedbackTabBtn.classList.remove('visible');
+        showToast('🗑️ All participants cleared', 'error');
+      }
+    }
+
+    function exportCSV() {
+      if (participants.length === 0) { alert('No participants to export.'); return; }
+      const headers = ['Title', 'Name', 'Organisation', 'Institution', 'Institution Type', 'License Type', 'Position', 'Department', 'Email', 'Contact', 'Alternative', 'Conference Date', 'Work Experience', 'Expectations', 'Registered At'];
+      const rows = participants.map(p => [
+        p.title || '', p.name, p.organisation, p.institutionName || '', p.institutionType || '', p.licenseType || '',
+        p.position || '', p.department || '', p.email, p.phone, p.altPhone || '', p.conferenceDate || '',
+        p.workExperience || '', p.expectations || '', p.registeredAt || new Date().toISOString()
+      ]);
+      let csv = headers.join(',') + '\n';
+      rows.forEach(row => { csv += row.map(c => `"${c.replace(/"/g, '""')}"`).join(',') + '\n'; });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `event_registrations_${new Date().toISOString().slice(0,10)}.csv`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+      showToast('📥 CSV exported successfully!', 'success');
+    }
+
+    // ===== ADMIN LOGIN =====
+    function showAdminLogin() {
+      adminLoginOverlay.classList.add('active');
+      adminLoginInput.value = '';
+      loginError.classList.remove('show');
+      adminLoginInput.focus();
+    }
+
+    function hideAdminLogin() {
+      adminLoginOverlay.classList.remove('active');
+      loginError.classList.remove('show');
+    }
+
+    function loginAdmin() {
+      if (adminLoginInput.value === ADMIN_PASSWORD) {
+        isAdmin = true;
+        hideAdminLogin();
+        adminSection.classList.add('visible');
+        adminIndicator.classList.add('visible');
+        adminLoginTabBtn.innerHTML = '<i class="fas fa-user-shield"></i> Admin ✓';
+        adminLoginTabBtn.style.background = 'rgba(45,107,74,0.15)';
+        adminLoginTabBtn.style.color = '#2d6b4a';
+        renderTable();
+        showToast('🔓 Admin access granted!', 'success');
+      } else {
+        loginError.classList.add('show');
+        adminLoginInput.value = '';
+        adminLoginInput.focus();
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      adminSection.classList.remove('visible');
+      adminIndicator.classList.remove('visible');
+      adminLoginTabBtn.innerHTML = '<i class="fas fa-user-shield"></i> Admin';
+      adminLoginTabBtn.style.background = 'rgba(31,123,140,0.1)';
+      adminLoginTabBtn.style.color = '';
+      showToast('🔒 Logged out of admin mode', 'error');
+    }
+
+    // ===== ADMIN SECTION TOGGLE =====
+    adminSectionToggle.addEventListener('click', function() {
+      adminContent.classList.toggle('hidden');
+      adminToggleIcon.classList.toggle('collapsed');
+    });
+
+    // ===== EVENT LISTENERS =====
+    adminLoginTabBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      if (isAdmin) {
+        logoutAdmin();
+      } else {
+        showAdminLogin();
+      }
+    });
+
+    adminLoginBtn.addEventListener('click', loginAdmin);
+    adminLoginCancel.addEventListener('click', hideAdminLogin);
+    adminLoginInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') loginAdmin();
+      if (e.key === 'Escape') hideAdminLogin();
+    });
+    adminLoginOverlay.addEventListener('click', function(e) {
+      if (e.target === this) hideAdminLogin();
+    });
+
+    logoutBtn.addEventListener('click', logoutAdmin);
+
+    registerBtn.addEventListener('click', async function() {
+      clearErrors();
+      if (!validateForm()) {
+        const firstError = document.querySelector('.form-group input.error, .form-group select.error, .form-group textarea.error, .file-input-wrapper.error');
+        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      registerBtn.disabled = true;
+      registerBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
+      registerBtn.style.opacity = '0.7';
+
+      const selectedOption = institutionSelect.options[institutionSelect.selectedIndex];
+      const isOther = institutionSelect.value === 'Other (please specify)';
+      
+      const data = {
+        title: titleSelect.value,
+        name: nameInput.value.trim(),
+        organisation: orgInput.value.trim(),
+        institutionName: isOther ? 'Other' : institutionSelect.value,
+        institutionType: isOther ? institutionType.value.trim() : (selectedOption.dataset.type || ''),
+        licenseType: isOther ? licenseType.value.trim() : (selectedOption.dataset.license || ''),
+        position: positionInput.value.trim(),
+        department: departmentInput.value.trim(),
+        email: emailInput.value.trim(),
+        phone: phoneInput.value.trim(),
+        altPhone: altPhoneInput.value.trim(),
+        conferenceDate: conferenceDate.value || '',
+        workExperience: workExperience.value,
+        expectations: expectationsInput.value.trim(),
+        photo: currentPhotoDataURL
+      };
+
+      const success = await addParticipant(data);
+
+      if (success) {
+        titleSelect.value = ''; nameInput.value = ''; orgInput.value = ''; institutionSelect.value = '';
+        institutionType.value = ''; licenseType.value = '';
+        institutionType.disabled = true;
+        licenseType.disabled = true;
+        positionInput.value = ''; departmentInput.value = ''; emailInput.value = '';
+        phoneInput.value = ''; altPhoneInput.value = ''; conferenceDate.value = '';
+        workExperience.value = ''; expectationsInput.value = ''; resetPhoto();
+        nameInput.focus();
+        renderIdCard();
+      }
+
+      registerBtn.disabled = false;
+      registerBtn.innerHTML = '<i class="fas fa-user-plus"></i> Register Me';
+      registerBtn.style.opacity = '1';
+    });
+
+    // Feedback submit
+    feedbackSubmitBtn.addEventListener('click', submitFeedback);
+
+    eventNameInput.addEventListener('input', function() {
+      eventName = this.value.trim() || 'Bank of Zambia Legal Symposium';
+      saveToStorage();
+      if (document.getElementById('tab-idcard').classList.contains('active')) {
+        renderIdCard();
+      }
+    });
+
+    printIdCardBtn.addEventListener('click', function() {
+      window.print();
+    });
+
+    generateBtn.addEventListener('click', generateDemo);
+    clearBtn.addEventListener('click', clearAll);
+    exportBtn.addEventListener('click', exportCSV);
+
+    qrDownloadBtn.addEventListener('click', downloadQRCode);
+
+    // Real-time validation
+    const blurFields = [titleSelect, nameInput, orgInput, institutionSelect, positionInput, departmentInput, emailInput, phoneInput, conferenceDate, workExperience, expectationsInput];
+    const errorEls = [titleError, nameError, orgError, institutionError, positionError, departmentError, emailError, phoneError, dateError, experienceError, expectationsError];
+    blurFields.forEach((field, i) => {
+      field.addEventListener('blur', function() {
+        if (this.value.trim() || this.value) {
+          this.classList.remove('error');
+          errorEls[i]?.classList.remove('show');
+        }
+      });
+    });
+
+    // Enter key support
+    const formInputs = [titleSelect, nameInput, orgInput, institutionSelect, positionInput, departmentInput, emailInput, phoneInput, altPhoneInput, conferenceDate, workExperience, expectationsInput];
+    formInputs.forEach((input, idx) => {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (idx < formInputs.length - 1) formInputs[idx + 1].focus();
+          else registerBtn.click();
+        }
+      });
+    });
+
+    // ===== INITIALIZATION =====
+    populateInstitutionDropdown();
+
+    if (!loadFromStorage()) {
+      for (let i = 0; i < 4; i++) participants.push(generateRandomParticipant());
+      saveToStorage();
+    }
+    updateChart();
+
+    // If there are participants, show feedback tab
+    if (participants.length > 0) {
+      showFeedbackTab();
+    }
+
+    conferenceDate.value = new Date().toISOString().split('T')[0];
+    eventNameInput.value = eventName;
+
+    setTimeout(() => {
+      const url = getCurrentPageURL();
+      generateQRCode(url);
+    }, 300);
+
+    setTimeout(() => showToast('👋 Welcome! Register for the event and get your ID card.', 'success'), 500);
+
+  })();
+</script>
+</body>
+</html>
